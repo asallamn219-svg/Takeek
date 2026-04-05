@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>تدريبات الطلاقة - تسجيل وأرشيف</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Tajawal', 'Segoe UI', sans-serif;
+            background: linear-gradient(145deg, #f0f7ff 0%, #e9eef5 100%);
+            color: #1a2c3e;
+            padding: 1rem;
+            line-height: 1.5;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .hero { text-align: center; margin-bottom: 1.5rem; }
+        .hero h1 { font-size: 2rem; background: linear-gradient(135deg, #1f4e6e, #2c7a4d); background-clip: text; -webkit-background-clip: text; color: transparent; margin-bottom: 0.3rem; }
+        .hero .motivation { font-size: 1rem; color: #2c5a6e; font-weight: 500; border-top: 2px solid #8fc1b0; display: inline-block; padding-top: 0.5rem; }
+        .stats-panel {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .stat-card {
+            background: #eef2fa;
+            border-radius: 1rem;
+            padding: 0.5rem 1rem;
+            text-align: center;
+            flex: 1;
+            min-width: 100px;
+        }
+        .stat-card .number { font-size: 2rem; font-weight: bold; color: #1f6e4a; }
+        .stat-card .label { font-size: 0.8rem; color: #2c5a6e; }
+        .progress-graph {
+            background: #f8f4e8;
+            border-radius: 1rem;
+            padding: 0.5rem;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+        }
+        .graph-bars { display: flex; gap: 4px; align-items: flex-end; height: 100px; }
+        .bar-container { display: flex; flex-direction: column; align-items: center; width: 35px; }
+        .bar { background-color: #2c7a4d; width: 25px; border-radius: 4px 4px 0 0; transition: height 0.3s; }
+        .bar-label { font-size: 10px; margin-top: 4px; }
+        .export-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+        button.small { padding: 0.3rem 0.8rem; font-size: 0.75rem; background: #4f6f8f; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border: 1px solid #fff;
+        }
+        .card h3 { font-size: 1.3rem; margin-bottom: 0.3rem; color: #0f3b2c; }
+        .level-badge { background: #2c7a4d20; color: #1f5e3a; padding: 0.2rem 0.8rem; border-radius: 40px; font-size: 0.7rem; display: inline-block; margin-bottom: 0.5rem; }
+        .desc { color: #2d4a6e; font-size: 0.85rem; margin-bottom: 1rem; border-right: 3px solid #8fc1b0; padding-right: 0.6rem; }
+        .timer-box { background: #eef2fa; padding: 0.3rem; border-radius: 40px; text-align: center; font-weight: bold; font-size: 1.1rem; margin: 0.5rem 0; font-family: monospace; }
+        button {
+            background: #1f6e4a;
+            border: none;
+            color: white;
+            padding: 0.4rem 0.9rem;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin: 0.2rem;
+            transition: 0.2s;
+        }
+        button.secondary { background: #4f6f8f; }
+        button.outline { background: transparent; border: 1.5px solid #1f6e4a; color: #1f6e4a; }
+        button.record-btn { background: #c0392b; }
+        button.stop-btn { background: #7f8c8d; }
+        button.play-btn { background: #2980b9; }
+        button.archive-btn { background: #e67e22; }
+        button.delete-btn { background: #95a5a6; font-size: 0.7rem; padding: 0.2rem 0.5rem; }
+        button.save-recording-btn { background: #27ae60; }
+        textarea, input { width: 100%; padding: 0.6rem; border-radius: 1rem; border: 1px solid #ccc; font-family: inherit; font-size: 0.85rem; background: #fefefe; margin-top: 5px; }
+        .random-img { width: 100%; height: 160px; object-fit: cover; border-radius: 1rem; margin: 0.5rem 0; background: #d9e2ef; }
+        .flex-btns { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; align-items: center; }
+        .audio-controls { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+        .manual-input { background: #f8f4e8; border-radius: 1rem; padding: 0.7rem; margin-top: 1rem; border-right: 3px solid #e67e22; }
+        .archive-section { background: #eef2fa; border-radius: 1rem; padding: 0.7rem; margin-top: 1rem; }
+        .archive-title { font-weight: bold; font-size: 0.8rem; margin-bottom: 0.5rem; display: flex; justify-content: space-between; }
+        .archive-list { max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+        .archive-item {
+            background: white;
+            border-radius: 1rem;
+            padding: 0.5rem;
+            font-size: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            border: 1px solid #ccc;
+            margin-bottom: 5px;
+        }
+        .archive-item .rec-header { display: flex; justify-content: space-between; align-items: center; }
+        .archive-item .rec-details { font-size: 0.7rem; color: #555; }
+        .archive-item audio { width: 100%; margin-top: 5px; }
+        .archive-item img { max-width: 50px; max-height: 50px; border-radius: 8px; margin-top: 5px; }
+        .note-input { margin: 8px 0; display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+        .note-input input { flex: 2; min-width: 120px; margin: 0; }
+        .rec-status { font-size: 0.7rem; margin-right: 5px; }
+        hr { margin: 0.5rem 0; }
+        @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } .hero h1 { font-size: 1.6rem; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>🗣️ تدريبات الطلاقة - تسجيل وأرشيف</h1>
+        <div class="motivation">💪 "سجلي صوتك، احفظيه مع الصورة، واستمعي لنفسك بعد أسبوع لترين التطور!"</div>
+    </div>
+
+    <!-- لوحة التقدم -->
+    <div class="stats-panel">
+        <div class="stat-card"><div class="number" id="totalExercises">0</div><div class="label">إجمالي التمارين</div></div>
+        <div class="stat-card"><div class="number" id="streakDays">0</div><div class="label">أيام متتالية</div></div>
+        <div class="export-buttons">
+            <button id="exportStatsBtn" class="small">📥 تصدير التقدم</button>
+            <button id="resetStatsBtn" class="small" style="background:#c0392b;">🗑️ إعادة تعيين</button>
+        </div>
+    </div>
+    <div class="progress-graph">
+        <div style="font-size:0.8rem; margin-bottom:5px;">📈 آخر 7 أيام (عدد التمارين)</div>
+        <div class="graph-bars" id="graphBars"></div>
+    </div>
+
+    <div class="grid">
+        <!-- 1. وصف الصور -->
+        <div class="card">
+            <div class="level-badge">📸 المستوى 1 · وصف الصور</div>
+            <h3>🖼️ تدريب وصف الصورة</h3>
+            <div class="desc">صِف الصورة التي تظهر (يمكنك رفع صورتك الخاصة)</div>
+            <img id="trainingImage" class="random-img" src="https://picsum.photos/id/104/400/200" alt="صورة التدريب">
+            <div class="flex-btns">
+                <button id="randomImageBtn">🎲 صورة عشوائية</button>
+                <button id="startImgTimer" class="secondary">⏱️ مؤقت 30 ث</button>
+            </div>
+            <div class="manual-input">
+                <label>📤 رفع صورة من جهازك:</label>
+                <input type="file" id="uploadImage" accept="image/*" capture="environment">
+                <button id="saveCurrentImageToArchive" class="archive-btn">💾 حفظ الصورة الحالية في الأرشيف</button>
+            </div>
+            <div class="archive-section"><div class="archive-title">📁 أرشيف الصور</div><div id="imageArchiveList" class="archive-list"></div></div>
+            <div class="timer-box" id="imgTimerDisplay">⏲️ 00:00</div>
+            <textarea id="imgDescription" rows="2" placeholder="اكتب وصفك السريع... أو تحدث"></textarea>
+            
+            <div class="audio-controls">
+                <button class="record-btn" data-recorder="img">🎙️ تسجيل</button>
+                <button class="stop-btn" data-recorder="img" disabled>⏹️ إيقاف</button>
+                <button class="play-btn" data-recorder="img" disabled>▶️ تشغيل</button>
+                <span class="rec-status" id="imgStatus">⚪ غير مسجل</span>
+            </div>
+            <div class="note-input">
+                <input type="text" id="imgNote" placeholder="ملاحظة عن الأداء (اختياري)">
+                <button id="saveImgRecording" class="save-recording-btn">💾 حفظ التسجيل مع الصورة</button>
+                <button class="logExerciseBtn" data-exercise="image">✅ أنهيت التمرين</button>
+            </div>
+            <div class="archive-section">
+                <div class="archive-title">🎤 أرشيف تسجيلاتي (صوت + صورة)</div>
+                <div id="imgRecordingsList" class="archive-list"></div>
+            </div>
+        </div>
+
+        <!-- 2. ثلاث جمل - مواقف -->
+        <div class="card">
+            <div class="level-badge">✍️ المستوى 1 · ثلاث جمل</div>
+            <h3>📝 موقف + ثلاث جمل</h3>
+            <div class="desc">صف الموقف بثلاث جمل سريعة.</div>
+            <div id="currentSituation" style="background:#eef2fa; padding:10px; border-radius:20px; margin-bottom:10px;">👧 طفل يبكي في ملعب لأنه فقد أمه.</div>
+            <div class="flex-btns"><button id="randomSitBtn">🎲 موقف عشوائي</button><button id="applySitFromInput">📝 استخدم النص أدناه</button></div>
+            <div class="manual-input"><label>✏️ اكتب موقفاً جديداً:</label><textarea id="newSituationText" rows="2"></textarea><button id="addSituationToArchive" class="archive-btn">➕ إضافة إلى الأرشيف</button></div>
+            <div class="archive-section"><div class="archive-title">📚 أرشيف المواقف</div><div id="situationArchiveList" class="archive-list"></div></div>
+            <textarea id="threeSentences" rows="3" placeholder="أكتب ثلاث جمل متتالية عن الموقف"></textarea>
+            <div class="audio-controls">
+                <button class="record-btn" data-recorder="sit">🎙️ تسجيل</button>
+                <button class="stop-btn" data-recorder="sit" disabled>⏹️ إيقاف</button>
+                <button class="play-btn" data-recorder="sit" disabled>▶️ تشغيل</button>
+                <span class="rec-status" id="sitStatus">⚪ غير مسجل</span>
+            </div>
+            <div class="note-input">
+                <input type="text" id="sitNote" placeholder="ملاحظة عن الأداء">
+                <button id="saveSitRecording" class="save-recording-btn">💾 حفظ التسجيل مع الموقف</button>
+                <button class="logExerciseBtn" data-exercise="situation">✅ أنهيت التمرين</button>
+            </div>
+            <div class="archive-section">
+                <div class="archive-title">🎤 أرشيف تسجيلاتي (صوت + نص)</div>
+                <div id="sitRecordingsList" class="archive-list"></div>
+            </div>
+        </div>
+
+        <!-- 3. موضوع حر -->
+        <div class="card">
+            <div class="level-badge">✍️ المستوى 2 · كتابة حرة</div>
+            <h3>📖 موضوع حر</h3>
+            <div id="freeTopicDisplay" style="font-weight:bold;">✏️ موضوع: "أفضل مكان زرته"</div>
+            <div class="flex-btns"><button id="randomTopicBtn">🎲 موضوع عشوائي</button><button id="applyTopicFromInput">📝 استخدم موضوعي</button></div>
+            <div class="manual-input"><label>📌 أضف موضوعاً جديداً:</label><input type="text" id="newTopicText"><button id="addTopicToArchive" class="archive-btn">➕ إضافة إلى الأرشيف</button></div>
+            <div class="archive-section"><div class="archive-title">🗂️ أرشيف الموضوعات</div><div id="topicArchiveList" class="archive-list"></div></div>
+            <textarea id="freeWriting" rows="3" placeholder="اكتب أو تحدث عن الموضوع..."></textarea>
+            <button id="startFreeTimer" class="secondary">⏱️ مؤقت 1 دقيقة</button><div class="timer-box" id="freeTimerDisplay">00:00</div>
+            <div class="audio-controls">
+                <button class="record-btn" data-recorder="free">🎙️ تسجيل</button>
+                <button class="stop-btn" data-recorder="free" disabled>⏹️ إيقاف</button>
+                <button class="play-btn" data-recorder="free" disabled>▶️ تشغيل</button>
+                <span class="rec-status" id="freeStatus">⚪ غير مسجل</span>
+            </div>
+            <div class="note-input">
+                <input type="text" id="freeNote" placeholder="ملاحظة عن الأداء">
+                <button id="saveFreeRecording" class="save-recording-btn">💾 حفظ التسجيل مع الموضوع</button>
+                <button class="logExerciseBtn" data-exercise="freewriting">✅ أنهيت التمرين</button>
+            </div>
+            <div class="archive-section">
+                <div class="archive-title">🎤 أرشيف تسجيلاتي (صوت + موضوع)</div>
+                <div id="freeRecordingsList" class="archive-list"></div>
+            </div>
+        </div>
+
+        <!-- 4. سرد مضغوط (أخبار) -->
+        <div class="card">
+            <div class="level-badge">🎬 المستوى 2 · سرد مضغوط</div>
+            <h3>📰 اختصر الخبر</h3>
+            <div id="storyText">📰 اكتشاف مدينة أثرية تحت الماء في الخليج.</div>
+            <div class="flex-btns"><button id="randomStoryBtn">🎲 خبر عشوائي</button><button id="applyStoryFromInput">📝 استخدم نصي</button></div>
+            <div class="manual-input"><label>📰 أضف خبراً جديداً:</label><textarea id="newStoryText" rows="2"></textarea><button id="addStoryToArchive" class="archive-btn">➕ إضافة إلى الأرشيف</button></div>
+            <div class="archive-section"><div class="archive-title">📚 أرشيف الأخبار</div><div id="storyArchiveList" class="archive-list"></div></div>
+            <textarea id="compressedStory" rows="2" placeholder="أعد الصياغة بسرعة..."></textarea>
+            <div class="audio-controls">
+                <button class="record-btn" data-recorder="story">🎙️ تسجيل</button>
+                <button class="stop-btn" data-recorder="story" disabled>⏹️ إيقاف</button>
+                <button class="play-btn" data-recorder="story" disabled>▶️ تشغيل</button>
+                <span class="rec-status" id="storyStatus">⚪ غير مسجل</span>
+            </div>
+            <div class="note-input">
+                <input type="text" id="storyNote" placeholder="ملاحظة عن الأداء">
+                <button id="saveStoryRecording" class="save-recording-btn">💾 حفظ التسجيل مع الخبر</button>
+                <button class="logExerciseBtn" data-exercise="story">✅ أنهيت التمرين</button>
+            </div>
+            <div class="archive-section">
+                <div class="archive-title">🎤 أرشيف تسجيلاتي (صوت + خبر)</div>
+                <div id="storyRecordingsList" class="archive-list"></div>
+            </div>
+        </div>
+
+        <!-- 5. رد فعل فوري -->
+        <div class="card">
+            <div class="level-badge">🔥 المستوى 3 · ردود فعل</div>
+            <h3>🎭 رد فوري</h3>
+            <div id="reactionTrigger" style="background:#e6f0fa; border-radius:20px; padding:10px; margin:10px 0;">"أنا لا أستحق النجاح."</div>
+            <div class="flex-btns"><button id="randomReactBtn">🎲 عبارة عشوائية</button><button id="applyReactFromInput">📝 استخدم عبارتي</button></div>
+            <div class="manual-input"><label>💬 أضف عبارة جديدة:</label><input type="text" id="newReactionText"><button id="addReactionToArchive" class="archive-btn">➕ إضافة إلى الأرشيف</button></div>
+            <div class="archive-section"><div class="archive-title">🗣️ أرشيف العبارات</div><div id="reactionArchiveList" class="archive-list"></div></div>
+            <textarea id="reactionText" rows="2" placeholder="اكتب ردك الأول..."></textarea>
+            <div class="audio-controls">
+                <button class="record-btn" data-recorder="react">🎙️ تسجيل</button>
+                <button class="stop-btn" data-recorder="react" disabled>⏹️ إيقاف</button>
+                <button class="play-btn" data-recorder="react" disabled>▶️ تشغيل</button>
+                <span class="rec-status" id="reactStatus">⚪ غير مسجل</span>
+            </div>
+            <div class="note-input">
+                <input type="text" id="reactNote" placeholder="ملاحظة عن الأداء">
+                <button id="saveReactRecording" class="save-recording-btn">💾 حفظ التسجيل مع العبارة</button>
+                <button class="logExerciseBtn" data-exercise="reaction">✅ أنهيت التمرين</button>
+            </div>
+            <div class="archive-section">
+                <div class="archive-title">🎤 أرشيف تسجيلاتي (صوت + عبارة)</div>
+                <div id="reactRecordingsList" class="archive-list"></div>
+            </div>
+        </div>
+
+        <!-- 6. محاكاة المذيع -->
+        <div class="card">
+            <div class="level-badge">📺 المستوى 3 · مذيع</div>
+            <h3>🎙️ محاكاة المذيع</h3>
+            <div id="newsLine">"عاجل: الرئيس يوجه بتشكيل مجلس أعلى للطاقة."</div>
+            <div class="flex-btns"><button id="randomNewsBtn">🎲 خبر عشوائي</button><button id="applyNewsFromInput">📝 استخدم جملتي</button></div>
+            <div class="manual-input"><label>📢 أضف جملة إخبارية:</label><input type="text" id="newNewsText"><button id="addNewsToArchive" class="archive-btn">➕ إضافة إلى الأرشيف</button></div>
+            <div class="archive-section"><div class="archive-title">📻 أرشيف الجمل الإخبارية</div><div id="newsArchiveList" class="archive-list"></div></div>
+            <div class="audio-controls">
+                <button class="record-btn" data-recorder="news">🎙️ تسجيل قراءة</button>
+                <button class="stop-btn" data-recorder="news" disabled>⏹️ إيقاف</button>
+                <button class="play-btn" data-recorder="news" disabled>▶️ تشغيل</button>
+                <span class="rec-status" id="newsStatus">⚪ غير مسجل</span>
+            </div>
+            <div class="note-input">
+                <input type="text" id="newsNote" placeholder="ملاحظة عن الأداء">
+                <button id="saveNewsRecording" class="save-recording-btn">💾 حفظ التسجيل مع الخبر</button>
+                <button class="logExerciseBtn" data-exercise="news">✅ أنهيت التمرين</button>
+            </div>
+            <div class="archive-section">
+                <div class="archive-title">🎤 أرشيف تسجيلاتي (صوت + خبر)</div>
+                <div id="newsRecordingsList" class="archive-list"></div>
+            </div>
+        </div>
+    </div>
+    <div style="background:#d4e0e9; border-radius: 1rem; padding:0.6rem; text-align:center; font-size:0.75rem;">
+        💾 بعد تسجيل صوتك، اضغط "حفظ التسجيل مع الصورة/النص" ليُحفظ في الأرشيف. يمكنك الاستماع إليه لاحقاً ومقارنة تطورك.
+    </div>
+</div>
+
+<script>
+    // ---------- حل مشكلة التسجيل والإيقاف (موثوق) ----------
+    const recordersState = {};
+
+    function initRecorder(recorderId, statusSpanId, recordBtn, stopBtn, playBtn) {
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let audioBlob = null;
+        let audioUrl = null;
+
+        async function startRecording() {
+            if (mediaRecorder && mediaRecorder.state === 'recording') return;
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+                mediaRecorder.ondataavailable = (e) => {
+                    if (e.data.size > 0) audioChunks.push(e.data);
+                };
+                mediaRecorder.onstop = () => {
+                    audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                    audioUrl = URL.createObjectURL(audioBlob);
+                    document.getElementById(statusSpanId).innerText = '✅ مسجل';
+                    playBtn.disabled = false;
+                    if (recordersState[recorderId]) {
+                        recordersState[recorderId].currentBlob = audioBlob;
+                        recordersState[recorderId].currentUrl = audioUrl;
+                    }
+                    stream.getTracks().forEach(track => track.stop());
+                };
+                mediaRecorder.start();
+                recordBtn.disabled = true;
+                stopBtn.disabled = false;
+                playBtn.disabled = true;
+                document.getElementById(statusSpanId).innerText = '🔴 جاري التسجيل...';
+            } catch (err) {
+                console.error(err);
+                alert("❌ لا يمكن الوصول إلى الميكروفون. تأكدي من السماح في إعدادات المتصفح.");
+                recordBtn.disabled = false;
+                document.getElementById(statusSpanId).innerText = '⚪ فشل';
+            }
+        }
+
+        function stopRecording() {
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                mediaRecorder.stop();
+                recordBtn.disabled = false;
+                stopBtn.disabled = true;
+            } else {
+                alert("لا يوجد تسجيل نشط للإيقاف.");
+            }
+        }
+
+        function playRecording() {
+            if (recordersState[recorderId] && recordersState[recorderId].currentUrl) {
+                const audio = new Audio(recordersState[recorderId].currentUrl);
+                audio.play();
+            } else {
+                alert("لا يوجد تسجيل. سجلي صوتك أولاً.");
+            }
+        }
+
+        // إزالة المستمعات القديمة وإضافة جديدة
+        recordBtn.removeEventListener('click', startRecording);
+        stopBtn.removeEventListener('click', stopRecording);
+        playBtn.removeEventListener('click', playRecording);
+        recordBtn.addEventListener('click', startRecording);
+        stopBtn.addEventListener('click', stopRecording);
+        playBtn.addEventListener('click', playRecording);
+
+        recordersState[recorderId] = {
+            currentBlob: null,
+            currentUrl: null,
+            start: startRecording,
+            stop: stopRecording
+        };
+    }
+
+    // تهيئة جميع المسجلات
+    const recordersConfig = [
+        { recorderId: 'img', statusId: 'imgStatus', recordBtn: document.querySelector('[data-recorder="img"].record-btn'), stopBtn: document.querySelector('[data-recorder="img"].stop-btn'), playBtn: document.querySelector('[data-recorder="img"].play-btn') },
+        { recorderId: 'sit', statusId: 'sitStatus', recordBtn: document.querySelector('[data-recorder="sit"].record-btn'), stopBtn: document.querySelector('[data-recorder="sit"].stop-btn'), playBtn: document.querySelector('[data-recorder="sit"].play-btn') },
+        { recorderId: 'free', statusId: 'freeStatus', recordBtn: document.querySelector('[data-recorder="free"].record-btn'), stopBtn: document.querySelector('[data-recorder="free"].stop-btn'), playBtn: document.querySelector('[data-recorder="free"].play-btn') },
+        { recorderId: 'story', statusId: 'storyStatus', recordBtn: document.querySelector('[data-recorder="story"].record-btn'), stopBtn: document.querySelector('[data-recorder="story"].stop-btn'), playBtn: document.querySelector('[data-recorder="story"].play-btn') },
+        { recorderId: 'react', statusId: 'reactStatus', recordBtn: document.querySelector('[data-recorder="react"].record-btn'), stopBtn: document.querySelector('[data-recorder="react"].stop-btn'), playBtn: document.querySelector('[data-recorder="react"].play-btn') },
+        { recorderId: 'news', statusId: 'newsStatus', recordBtn: document.querySelector('[data-recorder="news"].record-btn'), stopBtn: document.querySelector('[data-recorder="news"].stop-btn'), playBtn: document.querySelector('[data-recorder="news"].play-btn') }
+    ];
+    recordersConfig.forEach(cfg => {
+        if (cfg.recordBtn && cfg.stopBtn && cfg.playBtn) {
+            initRecorder(cfg.recorderId, cfg.statusId, cfg.recordBtn, cfg.stopBtn, cfg.playBtn);
+        }
+    });
+
+    // ---------- وظائف حفظ التسجيلات (كل قسم) ----------
+    async function saveRecordingWithData(recorderId, storageKey, getContextData, contextType) {
+        const blob = recordersState[recorderId]?.currentBlob;
+        if (!blob) { alert("لا يوجد تسجيل. سجلي صوتك أولاً."); return; }
+        const contextData = getContextData();
+        const noteInput = document.getElementById(`${recorderId}Note`);
+        const note = noteInput ? noteInput.value.trim() : "";
+        const reader = new FileReader();
+        reader.onloadend = function() {
+            const recording = {
+                id: Date.now(),
+                date: new Date().toLocaleString(),
+                context: contextData,
+                note: note,
+                audio: reader.result
+            };
+            let list = JSON.parse(localStorage.getItem(storageKey) || '[]');
+            list.push(recording);
+            localStorage.setItem(storageKey, JSON.stringify(list));
+            // عرض القائمة المحدثة
+            const renderFunc = getRenderFunction(storageKey);
+            if (renderFunc) renderFunc();
+            alert(`تم حفظ التسجيل مع ${contextType}`);
+            if (noteInput) noteInput.value = '';
+            // إعادة تعيين المؤشر
+            recordersState[recorderId].currentBlob = null;
+            document.getElementById(`${recorderId}Status`).innerText = '⚪ غير مسجل';
+            const playBtn = document.querySelector(`[data-recorder="${recorderId}"].play-btn`);
+            if (playBtn) playBtn.disabled = true;
+        };
+        reader.readAsDataURL(blob);
+    }
+
+    function getRenderFunction(storageKey) {
+        const map = {
+            'img_recordings': renderImgRecordings,
+            'sit_recordings': renderSitRecordings,
+            'free_recordings': renderFreeRecordings,
+            'story_recordings': renderStoryRecordings,
+            'react_recordings': renderReactRecordings,
+            'news_recordings': renderNewsRecordings
+        };
+        return map[storageKey];
+    }
+
+    // عرض التسجيلات لكل قسم
+    function renderRecordings(containerId, storageKey, renderItem) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        const recordings = JSON.parse(localStorage.getItem(storageKey) || '[]');
+        container.innerHTML = '';
+        recordings.forEach((rec, idx) => {
+            const div = document.createElement('div');
+            div.className = 'archive-item';
+            div.innerHTML = renderItem(rec, idx, storageKey);
+            container.appendChild(div);
+        });
+    }
+
+    window.deleteRecording = function(storageKey, index, renderFuncName) {
+        if (confirm("حذف هذا التسجيل نهائياً؟")) {
+            let list = JSON.parse(localStorage.getItem(storageKey) || '[]');
+            list.splice(index, 1);
+            localStorage.setItem(storageKey, JSON.stringify(list));
+            window[renderFuncName]();
+        }
+    };
+
+    // 1. الصور
+    function renderImgRecordings() {
+        renderRecordings('imgRecordingsList', 'img_recordings', (rec, idx) => `
+            <div class="rec-header"><strong>📅 ${rec.date}</strong><button class="delete-btn" onclick="deleteRecording('img_recordings', ${idx}, 'renderImgRecordings')">🗑️ حذف</button></div>
+            <div class="rec-details">📝 ${rec.note || "لا توجد ملاحظة"}</div>
+            <img src="${rec.context}" style="max-width:80px; max-height:80px; border-radius:8px;">
+            <audio controls src="${rec.audio}"></audio>
+        `);
+    }
+    document.getElementById('saveImgRecording')?.addEventListener('click', () => {
+        saveRecordingWithData('img', 'img_recordings', () => document.getElementById('trainingImage').src, 'الصورة');
+    });
+
+    // 2. المواقف
+    function renderSitRecordings() {
+        renderRecordings('sitRecordingsList', 'sit_recordings', (rec, idx) => `
+            <div class="rec-header"><strong>📅 ${rec.date}</strong><button class="delete-btn" onclick="deleteRecording('sit_recordings', ${idx}, 'renderSitRecordings')">🗑️ حذف</button></div>
+            <div class="rec-details">📝 ${rec.note || "لا توجد"}<br>📍 الموقف: ${rec.context.substring(0, 80)}</div>
+            <audio controls src="${rec.audio}"></audio>
+        `);
+    }
+    document.getElementById('saveSitRecording')?.addEventListener('click', () => {
+        saveRecordingWithData('sit', 'sit_recordings', () => document.getElementById('currentSituation').innerText, 'الموقف');
+    });
+
+    // 3. موضوع حر
+    function renderFreeRecordings() {
+        renderRecordings('freeRecordingsList', 'free_recordings', (rec, idx) => `
+            <div class="rec-header"><strong>📅 ${rec.date}</strong><button class="delete-btn" onclick="deleteRecording('free_recordings', ${idx}, 'renderFreeRecordings')">🗑️ حذف</button></div>
+            <div class="rec-details">📝 ${rec.note || "لا توجد"}<br>📖 ${rec.context}</div>
+            <audio controls src="${rec.audio}"></audio>
+        `);
+    }
+    document.getElementById('saveFreeRecording')?.addEventListener('click', () => {
+        saveRecordingWithData('free', 'free_recordings', () => document.getElementById('freeTopicDisplay').innerText, 'الموضوع');
+    });
+
+    // 4. أخبار
+    function renderStoryRecordings() {
+        renderRecordings('storyRecordingsList', 'story_recordings', (rec, idx) => `
+            <div class="rec-header"><strong>📅 ${rec.date}</strong><button class="delete-btn" onclick="deleteRecording('story_recordings', ${idx}, 'renderStoryRecordings')">🗑️ حذف</button></div>
+            <div class="rec-details">📝 ${rec.note || "لا توجد"}<br>📰 ${rec.context.substring(0, 80)}</div>
+            <audio controls src="${rec.audio}"></audio>
+        `);
+    }
+    document.getElementById('saveStoryRecording')?.addEventListener('click', () => {
+        saveRecordingWithData('story', 'story_recordings', () => document.getElementById('storyText').innerText, 'الخبر');
+    });
+
+    // 5. رد فعل
+    function renderReactRecordings() {
+        renderRecordings('reactRecordingsList', 'react_recordings', (rec, idx) => `
+            <div class="rec-header"><strong>📅 ${rec.date}</strong><button class="delete-btn" onclick="deleteRecording('react_recordings', ${idx}, 'renderReactRecordings')">🗑️ حذف</button></div>
+            <div class="rec-details">📝 ${rec.note || "لا توجد"}<br>💬 ${rec.context}</div>
+            <audio controls src="${rec.audio}"></audio>
+        `);
+    }
+    document.getElementById('saveReactRecording')?.addEventListener('click', () => {
+        saveRecordingWithData('react', 'react_recordings', () => document.getElementById('reactionTrigger').innerText, 'العبارة');
+    });
+
+    // 6. مذيع
+    function renderNewsRecordings() {
+        renderRecordings('newsRecordingsList', 'news_recordings', (rec, idx) => `
+            <div class="rec-header"><strong>📅 ${rec.date}</strong><button class="delete-btn" onclick="deleteRecording('news_recordings', ${idx}, 'renderNewsRecordings')">🗑️ حذف</button></div>
+            <div class="rec-details">📝 ${rec.note || "لا توجد"}<br>📢 ${rec.context}</div>
+            <audio controls src="${rec.audio}"></audio>
+        `);
+    }
+    document.getElementById('saveNewsRecording')?.addEventListener('click', () => {
+        saveRecordingWithData('news', 'news_recordings', () => document.getElementById('newsLine').innerText, 'الخبر');
+    });
+
+    // استدعاء عرض التسجيلات المحفوظة
+    renderImgRecordings();
+    renderSitRecordings();
+    renderFreeRecordings();
+    renderStoryRecordings();
+    renderReactRecordings();
+    renderNewsRecordings();
+
+    // ---------- إدارة الأرشيف (صور، مواقف، موضوعات، أخبار، عبارات) ----------
+    function saveArchive(key, data) { localStorage.setItem(key, JSON.stringify(data)); }
+    function loadArchive(key) { return JSON.parse(localStorage.getItem(key)) || []; }
+    function renderArchiveList(containerId, archiveKey, onClickCallback, toString) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        const items = loadArchive(archiveKey);
+        container.innerHTML = '';
+        items.forEach((item, idx) => {
+            const div = document.createElement('div'); div.className = 'archive-item';
+            const span = document.createElement('span'); span.innerText = toString ? toString(item) : (item.length>40 ? item.substring(0,40)+'...' : item); span.title = item;
+            const delBtn = document.createElement('button'); delBtn.innerText = '🗑️'; delBtn.className = 'delete-btn';
+            delBtn.onclick = (e) => { e.stopPropagation(); items.splice(idx,1); saveArchive(archiveKey, items); renderArchiveList(containerId, archiveKey, onClickCallback, toString); };
+            div.appendChild(span); div.appendChild(delBtn);
+            div.onclick = () => { if(onClickCallback) onClickCallback(item); };
+            container.appendChild(div);
+        });
+    }
+    // أرشيف الصور
+    const imgArchiveKey = 'image_archive';
+    if(loadArchive(imgArchiveKey).length===0) saveArchive(imgArchiveKey, []);
+    function refreshImageArchive() { renderArchiveList('imageArchiveList', imgArchiveKey, (img) => { document.getElementById('trainingImage').src = img; }, (i)=>i.length>40?i.substring(0,40)+'...':i); }
+    document.getElementById('saveCurrentImageToArchive')?.addEventListener('click',()=>{ let img=document.getElementById('trainingImage').src; if(img){ let arch=loadArchive(imgArchiveKey); if(!arch.includes(img)){ arch.push(img); saveArchive(imgArchiveKey,arch); refreshImageArchive(); alert("تم حفظ الصورة"); } else alert("موجودة بالفعل"); } });
+    document.getElementById('uploadImage')?.addEventListener('change',(e)=>{ if(e.target.files[0]){ let reader=new FileReader(); reader.onload=ev=>{ document.getElementById('trainingImage').src=ev.target.result; }; reader.readAsDataURL(e.target.files[0]); } });
+    document.getElementById('randomImageBtn')?.addEventListener('click',()=>{ let id=Math.floor(Math.random()*200)+10; document.getElementById('trainingImage').src=`https://picsum.photos/id/${id}/400/200`; });
+    refreshImageArchive();
+    // أرشيف المواقف
+    const sitArchiveKey='sit_archive'; let defaultSits=["👧 طفل يبكي في ملعب لأنه فقد أمه.","🚶 رجل مسن يحمل أكياساً ثقيلة","☕ شخص ينتظر صديقه بقلق","📱 طالبة تجري للحاق بالحافلة"];
+    if(loadArchive(sitArchiveKey).length===0) saveArchive(sitArchiveKey,defaultSits);
+    function refreshSitArchive(){ renderArchiveList('situationArchiveList',sitArchiveKey,(s)=>document.getElementById('currentSituation').innerText=s,(s)=>s.length>40?s.substring(0,40)+'...':s); }
+    document.getElementById('addSituationToArchive')?.addEventListener('click',()=>{ let val=document.getElementById('newSituationText').value.trim(); if(val){ let arch=loadArchive(sitArchiveKey); if(!arch.includes(val)){ arch.push(val); saveArchive(sitArchiveKey,arch); refreshSitArchive(); document.getElementById('newSituationText').value=''; alert("تمت الإضافة"); } else alert("موجودة"); } });
+    document.getElementById('applySitFromInput')?.addEventListener('click',()=>{ let val=document.getElementById('newSituationText').value.trim(); if(val) document.getElementById('currentSituation').innerText=val; });
+    document.getElementById('randomSitBtn')?.addEventListener('click',()=>{ let arch=loadArchive(sitArchiveKey); if(arch.length) document.getElementById('currentSituation').innerText=arch[Math.floor(Math.random()*arch.length)]; });
+    refreshSitArchive();
+    // أرشيف الموضوعات
+    const topicArchiveKey='topic_archive'; let defaultTopics=["أفضل مكان زرته","لو أصبحت خارقاً لمدة ساعة","صفة أحبها في نفسي","أكثر شيء يثير حماسي"];
+    if(loadArchive(topicArchiveKey).length===0) saveArchive(topicArchiveKey,defaultTopics);
+    function refreshTopicArchive(){ renderArchiveList('topicArchiveList',topicArchiveKey,(t)=>document.getElementById('freeTopicDisplay').innerText=`✏️ موضوع: "${t}"`,(t)=>t.length>35?t.substring(0,35)+'...':t); }
+    document.getElementById('addTopicToArchive')?.addEventListener('click',()=>{ let val=document.getElementById('newTopicText').value.trim(); if(val){ let arch=loadArchive(topicArchiveKey); if(!arch.includes(val)){ arch.push(val); saveArchive(topicArchiveKey,arch); refreshTopicArchive(); document.getElementById('newTopicText').value=''; alert("تمت الإضافة"); } } });
+    document.getElementById('applyTopicFromInput')?.addEventListener('click',()=>{ let val=document.getElementById('newTopicText').value.trim(); if(val) document.getElementById('freeTopicDisplay').innerText=`✏️ موضوع: "${val}"`; });
+    document.getElementById('randomTopicBtn')?.addEventListener('click',()=>{ let arch=loadArchive(topicArchiveKey); if(arch.length) document.getElementById('freeTopicDisplay').innerText=`✏️ موضوع: "${arch[Math.floor(Math.random()*arch.length)]}"`; });
+    refreshTopicArchive();
+    // أرشيف الأخبار
+    const storyArchiveKey='story_archive'; let defaultStories=["📰 اكتشاف مدينة أثرية تحت الماء.","📰 فوز فريق بالدوري بركلات الترجيح.","📰 لقاح ضد حساسية القطط."];
+    if(loadArchive(storyArchiveKey).length===0) saveArchive(storyArchiveKey,defaultStories);
+    function refreshStoryArchive(){ renderArchiveList('storyArchiveList',storyArchiveKey,(s)=>document.getElementById('storyText').innerText=s,(s)=>s.length>40?s.substring(0,40)+'...':s); }
+    document.getElementById('addStoryToArchive')?.addEventListener('click',()=>{ let val=document.getElementById('newStoryText').value.trim(); if(val){ let arch=loadArchive(storyArchiveKey); if(!arch.includes(val)){ arch.push(val); saveArchive(storyArchiveKey,arch); refreshStoryArchive(); document.getElementById('newStoryText').value=''; alert("تمت الإضافة"); } } });
+    document.getElementById('applyStoryFromInput')?.addEventListener('click',()=>{ let val=document.getElementById('newStoryText').value.trim(); if(val) document.getElementById('storyText').innerText=val; });
+    document.getElementById('randomStoryBtn')?.addEventListener('click',()=>{ let arch=loadArchive(storyArchiveKey); if(arch.length) document.getElementById('storyText').innerText=arch[Math.floor(Math.random()*arch.length)]; });
+    refreshStoryArchive();
+    // أرشيف ردود الفعل
+    const reactArchiveKey='react_archive'; let defaultReacts=["أنا لا أستحق النجاح.","الامتحانات صعبة جداً.","زميلي حصل على ترقية وأنا لا.","أشعر أن لا أحد يهتم بي."];
+    if(loadArchive(reactArchiveKey).length===0) saveArchive(reactArchiveKey,defaultReacts);
+    function refreshReactArchive(){ renderArchiveList('reactionArchiveList',reactArchiveKey,(r)=>document.getElementById('reactionTrigger').innerText=`"${r}"`,(r)=>r.length>35?r.substring(0,35)+'...':r); }
+    document.getElementById('addReactionToArchive')?.addEventListener('click',()=>{ let val=document.getElementById('newReactionText').value.trim(); if(val){ let arch=loadArchive(reactArchiveKey); if(!arch.includes(val)){ arch.push(val); saveArchive(reactArchiveKey,arch); refreshReactArchive(); document.getElementById('newReactionText').value=''; alert("تمت الإضافة"); } } });
+    document.getElementById('applyReactFromInput')?.addEventListener('click',()=>{ let val=document.getElementById('newReactionText').value.trim(); if(val) document.getElementById('reactionTrigger').innerText=`"${val}"`; });
+    document.getElementById('randomReactBtn')?.addEventListener('click',()=>{ let arch=loadArchive(reactArchiveKey); if(arch.length) document.getElementById('reactionTrigger').innerText=`"${arch[Math.floor(Math.random()*arch.length)]}"`; });
+    refreshReactArchive();
+    // أرشيف جمل المذيع
+    const newsArchiveKey='news_archive'; let defaultNews=["عاجل: ارتفاع أسعار النفط لأعلى مستوى.","وزير الصحة يعلن خطة طوارئ.","البنك المركزي يثبت الفائدة."];
+    if(loadArchive(newsArchiveKey).length===0) saveArchive(newsArchiveKey,defaultNews);
+    function refreshNewsArchive(){ renderArchiveList('newsArchiveList',newsArchiveKey,(n)=>document.getElementById('newsLine').innerText=n,(n)=>n.length>40?n.substring(0,40)+'...':n); }
+    document.getElementById('addNewsToArchive')?.addEventListener('click',()=>{ let val=document.getElementById('newNewsText').value.trim(); if(val){ let arch=loadArchive(newsArchiveKey); if(!arch.includes(val)){ arch.push(val); saveArchive(newsArchiveKey,arch); refreshNewsArchive(); document.getElementById('newNewsText').value=''; alert("تمت الإضافة"); } } });
+    document.getElementById('applyNewsFromInput')?.addEventListener('click',()=>{ let val=document.getElementById('newNewsText').value.trim(); if(val) document.getElementById('newsLine').innerText=val; });
+    document.getElementById('randomNewsBtn')?.addEventListener('click',()=>{ let arch=loadArchive(newsArchiveKey); if(arch.length) document.getElementById('newsLine').innerText=arch[Math.floor(Math.random()*arch.length)]; });
+    refreshNewsArchive();
+
+    // ---------- نظام تتبع التقدم (بدون نجوم) ----------
+    let progressData = JSON.parse(localStorage.getItem('progressData')) || { logs: [], dailyCounts: {} };
+    function saveProgress() { localStorage.setItem('progressData', JSON.stringify(progressData)); }
+    function updateStatsUI() {
+        let total = progressData.logs.length;
+        document.getElementById('totalExercises').innerText = total;
+        let today = new Date().toISOString().slice(0,10);
+        let streak = 0;
+        let checkDate = new Date();
+        while(true) {
+            let dateStr = checkDate.toISOString().slice(0,10);
+            if(progressData.dailyCounts[dateStr] && progressData.dailyCounts[dateStr] > 0) streak++;
+            else break;
+            checkDate.setDate(checkDate.getDate() - 1);
+        }
+        document.getElementById('streakDays').innerText = streak;
+        let last7 = [];
+        for(let i=6; i>=0; i--) { let d = new Date(); d.setDate(d.getDate()-i); let key = d.toISOString().slice(0,10); last7.push({date:key, count: progressData.dailyCounts[key] || 0}); }
+        let maxCount = Math.max(...last7.map(d=>d.count),1);
+        let graphDiv = document.getElementById('graphBars');
+        graphDiv.innerHTML = '';
+        last7.forEach(day=>{
+            let container = document.createElement('div'); container.className='bar-container';
+            let bar = document.createElement('div'); bar.className='bar'; bar.style.height = (day.count/maxCount)*80 + 'px';
+            let label = document.createElement('div'); label.className='bar-label'; label.innerText = day.date.slice(5);
+            container.appendChild(bar); container.appendChild(label);
+            graphDiv.appendChild(container);
+        });
+    }
+    function addExerciseLog(exerciseName, note) {
+        let today = new Date().toISOString().slice(0,10);
+        progressData.logs.push({ date: today, exercise: exerciseName, note: note || "" });
+        progressData.dailyCounts[today] = (progressData.dailyCounts[today] || 0) + 1;
+        saveProgress();
+        updateStatsUI();
+        alert(`✅ تم تسجيل التمرين "${exerciseName}" ${note ? "ملاحظتك: "+note : ""}`);
+    }
+    const exercises = [
+        { btn: document.querySelector('.card:first-child .logExerciseBtn'), noteInput: document.getElementById('imgNote'), name: "وصف الصورة" },
+        { btn: document.querySelectorAll('.card')[1].querySelector('.logExerciseBtn'), noteInput: document.getElementById('sitNote'), name: "ثلاث جمل - موقف" },
+        { btn: document.querySelectorAll('.card')[2].querySelector('.logExerciseBtn'), noteInput: document.getElementById('freeNote'), name: "موضوع حر" },
+        { btn: document.querySelectorAll('.card')[3].querySelector('.logExerciseBtn'), noteInput: document.getElementById('storyNote'), name: "سرد مضغوط" },
+        { btn: document.querySelectorAll('.card')[4].querySelector('.logExerciseBtn'), noteInput: document.getElementById('reactNote'), name: "رد فعل فوري" },
+        { btn: document.querySelectorAll('.card')[5].querySelector('.logExerciseBtn'), noteInput: document.getElementById('newsNote'), name: "محاكاة المذيع" }
+    ];
+    exercises.forEach(ex => {
+        if(ex.btn) ex.btn.addEventListener('click', () => {
+            let note = ex.noteInput ? ex.noteInput.value.trim() : "";
+            addExerciseLog(ex.name, note);
+            if(ex.noteInput) ex.noteInput.value = "";
+        });
+    });
+    document.getElementById('exportStatsBtn')?.addEventListener('click', () => {
+        let dataStr = JSON.stringify(progressData, null, 2);
+        let blob = new Blob([dataStr], {type: 'application/json'});
+        let url = URL.createObjectURL(blob);
+        let a = document.createElement('a');
+        a.href = url;
+        a.download = `تقدم_الطلاقة_${new Date().toISOString().slice(0,10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        alert("تم تصدير بيانات تقدمك");
+    });
+    document.getElementById('resetStatsBtn')?.addEventListener('click', () => {
+        if(confirm("هل أنت متأكدة؟ سيتم حذف كل بيانات تقدمك نهائياً. لا يمكن التراجع.")) {
+            progressData = { logs: [], dailyCounts: {} };
+            saveProgress();
+            updateStatsUI();
+            alert("تم إعادة تعيين جميع بيانات التقدم");
+        }
+    });
+    // المؤقتات
+    let activeTimers = {};
+    function stopTimer(id) { if(activeTimers[id]) { clearInterval(activeTimers[id]); activeTimers[id]=null; } }
+    function startTimer(displayElement, seconds) {
+        let remaining = seconds;
+        if(activeTimers[displayElement.id]) stopTimer(displayElement.id);
+        displayElement.innerText = formatTime(remaining);
+        let interval = setInterval(() => { remaining--; if(remaining<0) { clearInterval(interval); activeTimers[displayElement.id]=null; displayElement.innerText="⏰ انتهى!"; } else displayElement.innerText = formatTime(remaining); }, 1000);
+        activeTimers[displayElement.id] = interval;
+    }
+    function formatTime(s) { return `${Math.floor(s/60).toString().padStart(2,'0')}:${(s%60).toString().padStart(2,'0')}`; }
+    document.getElementById('startImgTimer')?.addEventListener('click', () => startTimer(document.getElementById('imgTimerDisplay'),30));
+    document.getElementById('startFreeTimer')?.addEventListener('click', () => startTimer(document.getElementById('freeTimerDisplay'),60));
+    
+    updateStatsUI();
+</script>
+</body>
+</html>
